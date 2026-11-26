@@ -23,7 +23,7 @@ function App() {
   // MongoDB Atlas se purana record fetch karna
   const fetchHistory = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/sessions');
+      const res = await axios.get('https://aslichehra-fsd.onrender.com/api/sessions');
       if (res.data.success) setHistory(res.data.sessions);
     } catch (err) {
       console.log('History load nahi hui:', err);
@@ -106,7 +106,7 @@ function App() {
     const chaosBugFixed = chaosInjected ? !isBugStillThere : true;
 
     try {
-      const response = await axios.post('http://localhost:5000/api/verify-code', {
+      const response = await axios.post('https://aslichehra-fsd.onrender.com/api/verify-code', {
         candidateName,
         codeSubmitted: code,
         pasteCount,
